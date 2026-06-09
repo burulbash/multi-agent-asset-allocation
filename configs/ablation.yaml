@@ -1,0 +1,44 @@
+data_path: data/sample_market_panel.csv
+output_dir: outputs/runs
+run_name: ablation_smoke
+overwrite_output: true
+split:
+  train_start: "2018-01-01"
+  train_end: "2018-09-28"
+  valid_start: "2018-10-01"
+  valid_end: "2018-12-31"
+  test_start: "2019-01-01"
+  test_end: "2019-05-31"
+  horizons: [1, 5, 21]
+  purge_embargo: true
+  embargo_days: 5
+features:
+  windows: [5, 20, 60]
+  include_symbol_dummies: false
+portfolio:
+  top_k: 4
+  max_weight: 0.4
+  transaction_cost_bps: 10.0
+  allocation_temperature: 0.5
+training:
+  seed: 7
+ranking:
+  enabled: true
+  epochs: 2
+  batch_size_dates: 16
+controllers:
+  random_search_trials: 24
+  max_blend_agents: 3
+diagnostics:
+  expost_policy_blend_enabled: false
+  oracle_enabled: false
+statistics:
+  bootstrap_samples: 50
+enabled_methods:
+  - equal_weight
+  - momentum
+  - low_volatility
+  - supervised_ridge
+  - graph_temporal_rank_21d_identity
+  - graph_temporal_rank_21d_corr
+  - random_simplex_policy_validated

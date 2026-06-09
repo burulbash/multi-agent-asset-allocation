@@ -1,0 +1,124 @@
+data_path: data/market_panel_full.csv
+output_dir: outputs/runs
+run_name: full_mas_portfolio
+split:
+  train_start: "2014-01-01"
+  train_end: "2020-12-31"
+  valid_start: "2021-01-01"
+  valid_end: "2022-12-31"
+  test_start: "2023-01-01"
+  test_end: "2025-12-31"
+  horizons: [1, 5, 21]
+  purge_embargo: true
+  embargo_days: 21
+features:
+  windows: [5, 20, 60]
+  include_symbol_dummies: true
+portfolio:
+  top_k: 4
+  max_weight: 0.35
+  transaction_cost_bps: 5.0
+  cash_rate: 0.0
+  allocation_temperature: 0.45
+training:
+  seed: 42
+  ridge_alpha: 2.0
+  elastic_net_alpha: 0.001
+  elastic_net_l1_ratio: 0.1
+  tree_n_estimators: 128
+  mlp_max_iter: 300
+ranking:
+  enabled: true
+  epochs: 8
+  batch_size_dates: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  hidden_dim: 128
+  dropout: 0.1
+  temporal_lookback: 30
+  temporal_d_model: 64
+  temporal_layers: 1
+  graph_adjacency_window: 30
+  pairwise_weight: 0.55
+  listwise_weight: 0.35
+  topk_pairwise_weight: 0.25
+  direction_weight: 0.10
+controllers:
+  random_search_trials: 128
+  signal_moe_trials: 128
+  max_blend_agents: 4
+  champion_weight_grid: [0.55, 0.65, 0.75, 0.85, 0.95]
+  champion_satellite_max_weight: 0.20
+  champion_max_satellites: 4
+  champion_smoothing_grid: [0.0, 0.2, 0.4, 0.6]
+  champion_smoothing_score_tolerance: 0.01
+  online_hedge_eta_grid: [0.5, 1.0, 2.0, 4.0, 8.0]
+  online_hedge_reward_scale: 100.0
+  walk_forward_train_years: 2
+  marl_episodes: 150
+  marl_seeds: [42, 143, 244]
+  marl_action_levels: [0.0, 0.5, 1.0]
+  marl_batch_size: 32
+  marl_warmup_steps: 32
+  marl_buffer_size: 10000
+  marl_gamma: 0.95
+  marl_lr: 0.001
+  marl_target_tau: 0.02
+  marl_epsilon_start: 0.8
+  marl_epsilon_end: 0.05
+  marl_epsilon_decay: 0.92
+  correlation_penalty: 0.08
+  utility_temperature_grid: [0.25, 0.5, 0.75, 1.0]
+diagnostics:
+  expost_policy_blend_enabled: false
+  oracle_enabled: false
+statistics:
+  bootstrap_samples: 500
+reporting:
+  save_daily_scores: false
+enabled_methods:
+  - equal_weight
+  - buy_and_hold_market_proxy
+  - momentum
+  - low_volatility
+  - defensive_rule
+  - drawdown_recovery
+  - supervised_ridge
+  - supervised_elastic_net
+  - mh_ridge_1d
+  - mh_ridge_5d
+  - mh_ridge_21d
+  - mh_elastic_net_1d
+  - mh_elastic_net_5d
+  - mh_elastic_net_21d
+  - hist_gradient_boosting
+  - random_forest
+  - extra_trees
+  - supervised_mlp
+  - residual_alpha_rank_21d
+  - volatility_adjusted_rank_21d
+  - downside_safe_rank_21d
+  - mean_reversion_5d
+  - trend_rank_63d
+  - sharpe_rank_21d
+  - tabular_mlp_rank_21d
+  - tabular_mlp_rank_multihorizon
+  - temporal_transformer_rank_21d
+  - temporal_transformer_rank_multihorizon
+  - graph_temporal_rank_21d_identity
+  - graph_temporal_rank_21d_corr
+  - static_validation_weighted_blend
+  - random_simplex_policy_validated
+  - random_simplex_policy_walk_forward
+  - diversity_aware_dominance_validated
+  - pareto_filtered_ensemble_validated
+  - signal_moe_gate_validated
+  - controller_signal_moe_aggressive_validated
+  - controller_best_validation_agent
+  - controller_mas_champion_plus_return_validated
+  - controller_mas_champion_plus_stability_validated
+  - controller_mas_smoothed_champion_validated
+  - controller_online_hedge_ml_only
+  - utility_meta_controller
+  - regime_specialized_validated
+  - marl_idqn_policy

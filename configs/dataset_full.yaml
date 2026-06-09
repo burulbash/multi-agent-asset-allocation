@@ -1,0 +1,24 @@
+dataset:
+  start: "2014-01-01"
+  end: "2025-12-31"
+  out_csv: data/market_panel_full.csv
+  raw_cache_dir: data/raw
+  interval: 1d
+  provider_priority: [stooq, yahoo]
+  adjust_prices: true
+  allow_network: true
+  refresh_cache: false
+  retries: 3
+  timeout_sec: 45
+  min_steps: 2500
+  min_coverage_ratio: 0.88
+  required_symbols: [SPY, QQQ, TLT, GLD, DBC]
+  base_calendar_symbol: SPY
+  max_ffill_days: 5
+  vol_window: 30
+  min_vol_periods: 10
+  return_mode: simple
+  save_wide: true
+  fail_on_required_missing: true
+universe:
+  preset: expanded_us_macro

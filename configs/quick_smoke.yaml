@@ -1,0 +1,53 @@
+data_path: data/sample_market_panel.csv
+output_dir: outputs/runs
+run_name: quick_smoke
+overwrite_output: true
+split:
+  train_start: "2018-01-01"
+  train_end: "2018-04-30"
+  valid_start: "2018-05-01"
+  valid_end: "2018-06-29"
+  test_start: "2018-07-02"
+  test_end: "2018-08-31"
+  horizons: [1, 5, 21]
+  purge_embargo: true
+  embargo_days: 5
+features:
+  windows: [5, 20]
+  include_symbol_dummies: false
+portfolio:
+  top_k: 4
+  max_weight: 0.4
+  transaction_cost_bps: 5.0
+  cash_rate: 0.0
+  allocation_temperature: 0.5
+training:
+  seed: 42
+  tree_n_estimators: 16
+  mlp_max_iter: 60
+ranking:
+  enabled: false
+  epochs: 1
+  batch_size_dates: 32
+  hidden_dim: 32
+  temporal_lookback: 10
+  temporal_d_model: 24
+  temporal_layers: 1
+controllers:
+  random_search_trials: 4
+  max_blend_agents: 3
+  marl_episodes: 1
+  marl_seeds: [42]
+  marl_batch_size: 8
+  marl_warmup_steps: 8
+diagnostics:
+  expost_policy_blend_enabled: false
+  oracle_enabled: false
+statistics:
+  bootstrap_samples: 10
+enabled_methods:
+  - equal_weight
+  - momentum
+  - supervised_ridge
+  - static_validation_weighted_blend
+  - random_simplex_policy_validated
